@@ -1,0 +1,55 @@
+package com.mycompany.grades;
+
+import java.util.Scanner;
+
+public class Grades {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        double grade;
+        double total = 0;
+        double average;
+        double max = 0;
+        double min = 0;
+
+        for (int i = 1; i <= 10; i++) {
+
+            System.out.print("Enter grade " + i + ": ");
+
+            // Prevent endless loop from invalid input
+            while (!scanner.hasNextDouble()) {
+                System.out.println("Invalid input. Please enter a numeric grade.");
+                scanner.next();
+                System.out.print("Enter grade " + i + ": ");
+            }
+
+            grade = scanner.nextDouble();
+
+            if (i == 1) {
+                max = grade;
+                min = grade;
+            }
+
+            if (grade > max) {
+                max = grade;
+            }
+
+            if (grade < min) {
+                min = grade;
+            }
+
+            total += grade;
+        }
+
+        average = total / 10;
+
+        System.out.println("\nResults:");
+        System.out.println("Average: " + average);
+        System.out.println("Maximum: " + max);
+        System.out.println("Minimum: " + min);
+
+        scanner.close();
+    }
+}
